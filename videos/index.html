@@ -25,7 +25,8 @@ button.sec{background:#e3e9ee;color:var(--ink)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tabs button{margin:0;background:#e3e9ee;color:var(--ink)}
 .tabs button.on{background:var(--acc);color:#fff}
-.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.player{position:relative;width:100%;aspect-ratio:16/9;max-height:85vh;margin:0 auto;background:#000;border-radius:8px;overflow:hidden}
+.player:fullscreen{aspect-ratio:auto;max-height:none;border-radius:0}
 .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .wm{position:absolute;pointer-events:none;color:#fff;opacity:.35;font-size:13px;font-weight:700;text-shadow:0 0 3px #000;animation:mv 18s linear infinite alternate}
 @keyframes mv{0%{top:8%;left:6%}33%{top:70%;left:55%}66%{top:20%;left:62%}100%{top:78%;left:8%}}
@@ -60,6 +61,7 @@ pre{white-space:pre-wrap;background:#eef2f5;padding:10px;border-radius:8px;font-
 <section id="test" hidden>
   <h2 id="tt">2. Probar</h2>
   <div class="tabs" id="tabs"></div>
+  <div class="tabs"><button class="sec" id="ar">Formato: horizontal 16:9</button><button class="sec" id="fs">Pantalla completa (del aula)</button></div>
   <div class="player" id="pl"></div>
   <div class="msg" id="desc"></div>
   <h3>¿Qué pasó? (en este equipo)</h3>
@@ -173,6 +175,9 @@ $('link').onclick=async()=>{
   setTimeout(()=>$('link').textContent='Enlace para el celular',3000);
 };
 $('clr').onclick=()=>{st={vids:[],res:{},eq:''};save();cur=null;$('eq').value='';renderList();renderTest()};
+const ARS=[['16/9','horizontal 16:9'],['9/16','vertical 9:16'],['4/3','4:3']];let ai=0;
+$('ar').onclick=()=>{ai=(ai+1)%ARS.length;$('pl').style.aspectRatio=ARS[ai][0];$('pl').style.width=ai===1?'min(100%,48vh)':'100%';$('ar').textContent='Formato: '+ARS[ai][1]};
+$('fs').onclick=async()=>{const el=$('pl');try{if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();try{await screen.orientation.lock('landscape')}catch(e){}}catch(e){$('fs').textContent='Este equipo no deja pantalla completa'}};
 renderList();if(st.vids.length){cur=0;renderList();renderTest()}
 }
 </script>
